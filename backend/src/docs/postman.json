@@ -1,0 +1,163 @@
+{
+  "info": {
+    "_postman_id": "0084d054-cdc2-4757-90d0-063347991bb6",
+    "name": "Backend-Intern-Assignment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40437968"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "John",
+                  "type": "text",
+                  "uuid": "c4abeca7-66e3-43e5-8767-1f5ce82a63f3"
+                },
+                {
+                  "key": "email",
+                  "value": "test@example.com",
+                  "type": "text",
+                  "uuid": "eb3dae40-3cfc-41c6-a481-63dc4d9a16a8"
+                },
+                {
+                  "key": "password",
+                  "value": "abc123",
+                  "type": "text",
+                  "uuid": "43cf03d9-f7b9-4196-bfe1-b04541cb6663"
+                },
+                {
+                  "key": "role",
+                  "value": "user",
+                  "type": "text",
+                  "uuid": "af1bd191-9790-4c46-b90c-7d516b401f27"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/v1/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Parse the response body\r",
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "// Check if the token exists in the response\r",
+                  "if (response.token) {\r",
+                  "    // Automatically save the token to your environment variable\r",
+                  "    pm.environment.set(\"jwt_token\", response.token);\r",
+                  "    console.log(\"Token has been saved to the environment!\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "242dc8fd-9c26-4b75-9210-eab847f5f731"
+                },
+                {
+                  "key": "password",
+                  "value": "",
+                  "type": "text",
+                  "uuid": "46830227-9caa-4a59-90ad-6d0a4caed7ef"
+                }
+              ]
+            },
+            "url": {
+              "raw": "https://localhost:5000/api/v1/auth/login",
+              "protocol": "https",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "CreateTask",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "UpdateTask",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "AllTasks",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "DeleteTask",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
